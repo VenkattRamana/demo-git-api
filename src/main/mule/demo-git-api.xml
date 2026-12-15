@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="11a4f31e-8003-47c0-8976-1a6f7b4da17a" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="demo-git-apiFlow" doc:id="3793b755-23bf-485c-87ff-1a9faf052591" >
+		<http:listener doc:name="Listener" doc:id="69bec8e1-ca3d-4446-9f9d-0b726798afd4" config-ref="HTTP_Listener_config" path="/git"/>
+		<logger level="INFO" doc:name="Logger" doc:id="99b91771-4ac0-48d1-abc4-f415971b0eb6" message="++++++++++++++++++++++++++++++ FLOW STARTED"/>
+		<ee:transform doc:name="Transform Message" doc:id="687f8440-ddfd-47ad-92d4-30df280f2b6e" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "This is a sample GIT Flow"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="d5050c9a-06a5-472a-aece-8d59a4a7cd32" message="++++++++++++++++++++++++++++++ FLOW COMPLETED"/>
+	</flow>
+</mule>
